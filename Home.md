@@ -1,1 +1,1 @@
-# WELCOME TO ICTSC WIKI
+# Welcome to TUCC-ICTSC Wiki !
