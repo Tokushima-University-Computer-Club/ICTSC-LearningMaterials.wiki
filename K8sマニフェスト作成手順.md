@@ -4,7 +4,7 @@ Pod/Service/Deploymentは素体の生成が可能
 
 ## Podマニフェスト素体の作成
 
-```jsx
+```yaml
 kubectl run <Pod name> --image=<image name> --dry-run=client -o yaml
 
 ryota@ubuntu-k8s:~$ kubectl run nginx --image=nginx --dry-run=client -o yaml
@@ -27,7 +27,7 @@ status: {}
 
 ## Service素体の生成
 
-```jsx
+```yaml
 kubectl expose (pod | deployment) <対象のName> --name=<Service name> --port=<内側ポート> [--target-port=<外側ポート> 
 
 ryota@ubuntu-k8s:~$ kubectl expose deploy test-nginx --name=test-nginx-svc --port=80 --dry-run=client -o yaml
@@ -71,7 +71,7 @@ status:
 
 ## Deployment素体の生成
 
-```jsx
+```yaml
 kubectl create deployment <Name> --image=<Image Name> --dry-run=client -o yaml
 
 ryota@ubuntu-k8s:~$ kubectl create deployment test-dep --image=apache --dry-run=client -o yaml
@@ -109,7 +109,7 @@ status: {}
 
 ### Pod
 
-```jsx
+```yaml
 ryota@ubuntu-k8s:~$ kubectl explain pod
 KIND:       Pod
 VERSION:    v1
@@ -147,7 +147,7 @@ FIELDS:
 
 ### Deployment
 
-```jsx
+```yaml
 ryota@ubuntu-k8s:~$ kubectl explain deploy
 GROUP:      apps
 KIND:       Deployment
@@ -182,7 +182,7 @@ FIELDS:
 
 ### Service
 
-```jsx
+```yaml
 ryota@ubuntu-k8s:~$ kubectl explain svc
 KIND:       Service
 VERSION:    v1
@@ -223,7 +223,7 @@ FIELDS:
 
 各項目は階層構造があり、 `.` を付けて下の階層の詳細情報を取得可能
 
-```jsx
+```yaml
 ryota@ubuntu-k8s:~$ kubectl explain pod.spec
 KIND:       Pod
 VERSION:    v1
