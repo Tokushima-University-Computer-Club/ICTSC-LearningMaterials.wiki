@@ -1,1 +1,1 @@
-Welcome to the ictsc wiki!
+# WELCOME TO ICTSC WIKI
