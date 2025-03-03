@@ -1,0 +1,441 @@
+## **Ciscoルーター設定**
+
+プロンプト
+
+\>: User Exec Mode 
+
+#: Privileged Exec Mode: 特権EXECモード
+
+(config)#: Global Configuration Mode: 設定モード
+
+### **基本操作**
+
+- **特権モードに移行**
+    
+    ```bash
+    > enable
+    # 
+    ```
+    
+- 現在の設定表示
+    
+    ```jsx
+    # show running-config
+    
+    (省略して)
+    # sh run
+    ```
+    
+    - interface階層だけ見る場合はこの後にinterface <interface>と続ける
+    - その他の階層だけ見る場合は後に” | sec (階層…)”と続ける
+- **グローバル設定モードに移行**
+    
+    ```bash
+    # configure terminal
+    
+    (省略して)
+    # conf t
+    (config)#
+    ```
+    
+- グローバル設定モードから特権EXECモードのコマンドを実行する: do
+    - 例
+    
+    ```jsx
+    (config)# do show run
+    ```
+    
+- 設定モードを抜ける
+    
+    ```jsx
+    (config)# exit ! 1階層だけ出る
+    (config-router)# end ! 下の階層からも一気に抜ける
+    (config)# [Ctrl+Z] ! 下の階層からも一気に抜ける
+    ```
+    
+- **保存**
+    
+    ```bash
+    # write
+    ```
+    
+
+---
+
+### **インターフェイス設定**
+
+1. **インターフェイスを有効化し、IPアドレスを設定**
+    
+    ```bash
+    (config)# interface [インターフェイス名]
+    (config-if)# ip address [IPアドレス] [サブネットマスク]
+    (config-if)# no shutdown
+    ```
+    
+    **例**:
+    
+    ```bash
+    interface g1(gigabitethernet1)
+    ip address 172.16.0.2 255.255.255.0
+    no shutdown
+    
+    ```
+    
+2. **インターフェイスの状態を確認**
+    
+    ```bash
+    # show ip interface brief
+    ```
+    
+    状態
+    
+    | 状態 | 意味 |
+    | --- | --- |
+    | Administratively Down | “shutdown”で無効化されている |
+    | Down | 有効であるが信号なし |
+    | Up | 有効で信号あり |
+    | Err-disabled | エラー、またはループ等のネットワーク的な異常を検知しシステムにより自動的に無効化された。該当Interfaceのshutdown/no shutdownで復旧を試行可能 |
+
+---
+
+### **OSPFの設定例**
+
+1. **OSPFプロセスを開始**
+    
+    ```bash
+    (config)# router ospf 1
+    (config-router)#
+    ```
+    
+2. **ルーターIDを設定**
+    
+    ```bash
+    (config-router)# router-id 192.168.1.1
+    ```
+    
+3. **ネットワークをOSPFに追加**:
+    
+    ```bash
+    (config-router)# network 192.168.1.0 0.0.0.255 area 0
+    (config-router)# network 192.168.2.0 0.0.0.255 area 1
+    ```
+    
+    - `network 192.168.1.0 0.0.0.255 area 0`: 192.168.1.0/24 のネットワークをエリア 0 に追加。
+    - `network 192.168.2.0 0.0.0.255 area 1`: 192.168.2.0/24 のネットワークをエリア 1 に追加。
+    
+    または有効化したいネットワークのインターフェースで
+    
+    ```jsx
+    (config-if)# ip ospf 1 area 0
+    ```
+    
+
+---
+
+### **BGPの設定例**
+
+1. **BGPプロセスを開始**
+    
+    ```bash
+    (config)# router bgp 65000
+    
+    ```
+    
+2. **ルーターIDを設定**
+    
+    ```bash
+    (config-router)# bgp router-id 192.168.1.1
+    
+    ```
+    
+3. **隣接ルーターを設定**
+    
+    ```bash
+    (config-router)# neighbor 192.168.2.2 remote-as 65001
+    
+    ```
+    
+4. **ネットワークを広告**
+    
+    ```bash
+    (config-router)# address-family ipv4 (unicast)
+    (config-router-af)# network 192.168.1.0 mask 255.255.255.0
+    (config-router-af)# network 192.168.3.0 mask 255.255.255.0
+    
+    ```
+    
+5. **リディストリビュート設定**
+    
+    ```bash
+    (config-router)# address-family ipv4 (unicast)
+    (config-router-af)# redistribute connected
+    
+    ```
+    
+6. **BGPの状態を確認**
+    
+    ```bash
+    # show ip bgp (広告ルート、受信ルートの確認)
+    # show ip bgp summary (Neighbor状態と受信ルート数の確認)
+    
+    ```
+    
+
+---
+
+## **VyOS設定**
+
+プロンプト
+
+$: 通常のモード。ルータ向けコマンドとLinuxコマンドの両方が使える
+
+#: 設定モード。
+
+### **基本操作**
+
+- **設定内容を確認**
+    
+    ```bash
+    vyos@vyos:~$ show configuration (階層...)
+    (省略して)
+    vyos@vyos:~$ sh conf
+    
+    # 設定モード中の場合
+    [edit]
+    vyos@vyos# show
+    ```
+    
+- **設定モードに移行**
+    
+    ```bash
+    vyos@vyos:~$ configure
+    [edit]
+    vyos@vyos#
+    ```
+    
+    - 設定を追加するとき: setから始める
+    - 設定を削除するとき: deleteから始める
+- 設定階層の移動
+    - interface ethernet eth0の階層に移動したいとき
+    
+    ```jsx
+    [edit]
+    vyos@vyos# edit interface ethernet eth0
+    [edit interface ethernet eth0]
+    vyos@vyos#
+    ```
+    
+- 設定モードから通常モードのコマンド実行: run
+    
+    ```jsx
+    [edit]
+    vyos@vyos# run sh int
+    ```
+    
+- **設定内容をシステムに適用**
+    
+    ```bash
+    vyos@vyos# commit
+    ```
+    
+- 設定内容の保存
+    
+    ```jsx
+    vyos@vyos# save
+    ```
+    
+- **コマンドのヘルプを表示**
+    
+    ```bash
+    ?
+    ```
+    
+
+---
+
+### **インターフェイス設定**
+
+1. **IPアドレスを設定**
+    
+    ```bash
+    [edit]
+    set interfaces ethernet [インターフェイス名] address [IPアドレス/プレフィックス長]
+    ```
+    
+    例:
+    
+    ```bash
+    [edit]
+    set interfaces ethernet eth0 address 172.16.0.2/24
+    
+    ```
+    
+2. **設定を削除**
+    
+    ```bash
+    [edit]
+    delete interfaces ethernet [インターフェイス名] address [IPアドレス/プレフィックス長]
+    ```
+    
+
+---
+
+### **OSPFの設定例**
+
+1. **ルーターIDを設定**
+    
+    ```bash
+    [edit]
+    set protocols ospf parameter router-id 192.168.1.1
+    
+    ```
+    
+2. **ネットワークをOSPFに追加**
+    
+    ```bash
+    [edit]
+    set protocols ospf area 0 network 192.168.1.0/24
+    set protocols ospf area 1 network 192.168.2.0/24
+    
+    ```
+    
+3. **Passiveインターフェイスを設定**
+    
+    ```bash
+    [edit]
+    set protocols ospf interface eth0 passive
+    
+    ```
+    
+4. **OSPFを再起動**
+    
+    ```bash
+    $ restart ospf
+    
+    ```
+    
+5. **OSPF情報を確認**
+    
+    ```bash
+    $ show ip ospf
+    $ show ip ospf neighbor
+    ```
+    
+    - OSPFの状態
+    
+    Neighbor関係の状態
+    
+    | 状態 | 意味 |
+    | --- | --- |
+    | Down | Down（起動直後） |
+    | Init | 初期状態 |
+    | 2Way | Neighbor関係確立 |
+    
+    この後Adjacency(「アジャセンシー」: エリアの中で誰が経路データベースを送信する役割を持つか)の決定を行う（トンネルのような1対1のネットワーク:point-to-pointでは行わない。普通のネットワークはBroadcast)
+    
+    Adjacencyの状態
+    
+    | 状態 | 意味 |
+    | --- | --- |
+    | ExStart | 誰が経路データベースを送る役割を持つか決定中 |
+    | Exchange | 経路データベースを交換中 |
+    | Loading | 経路データベースを自身に読み込み中 |
+    | Full | 経路情報の同期完了 |
+    - ExStartで止まっている場合は双方のMTUの一致を確認。一致しない状態でも強制する場合はinterface設定でmtu-ignore
+    
+
+---
+
+### **BGPの設定例**
+
+1. **BGPプロセスを開始**
+    
+    ```bash
+    [edit]
+    set protocols bgp 65000
+    
+    ```
+    
+2. **隣接ルーターを設定**
+    
+    ```bash
+    [edit]
+    set protocols bgp neighbor 192.168.2.2 remote-as 65001
+    
+    ```
+    
+3. **広告するアドレスファミリを設定**
+    
+    ```jsx
+    [edit]
+    set protocols bgp neighbor 192.168.2.2 address-family ipv4-unicast
+    ```
+    
+4. **ネットワークを広告**
+    
+    ```bash
+    [edit]
+    set protocols bgp address-family ipv4-unicast network 192.168.1.0/24
+    set protocols bgp address-family ipv4-unicast network 192.168.3.0/24
+    
+    ```
+    
+5. **再配布設定**
+    - connectedのルートをBGPで流す
+    
+    ```bash
+    [edit]
+    set protocols bgp address-family ipv4-unicast redistribute connected
+    ```
+    
+6. **BGPの状態を確認**
+    
+    ```bash
+    $ show ip bgp # 広告・受信ルートの確認
+    $ show bgp summary # Neighbor状態と受信経路数の確認
+    ```
+    
+    - BGPの状態
+    
+    | 状態 | 意味 |
+    | --- | --- |
+    | Idle | 設定は存在するが接続は試行されていない |
+    | Connect | TCP接続完了待ち |
+    | Active | TCP接続試行中（Connectが失敗した場合にもこの状態となる） |
+    | OpenSent | BGP接続準備中 |
+    | OpenConfirm | BGP接続準備中 |
+    | Established | BGP接続確立 |
+
+---
+
+### BGPのソフトリセット方法
+
+- 配布経路の増加と減少にかかわらない設定変更(route-mapなど)をしたときはSoft Resetが必要
+- Ciscoの場合
+
+```jsx
+# clear ip bgp <Neighbor IP> soft
+```
+
+- VyOSの場合
+
+```jsx
+$ reset ip bgp <Neighbor IP> soft
+```
+
+---
+
+## **注意事項**
+
+- 設定後は必ず保存コマンドを実行すること。
+    - **Cisco**: `write`
+    - **VyOS**: `save`
+- 必要に応じて設定内容を確認し、不要なミスを防ぐ。
+
+---
+
+---
+
+# ルーティングテーブルの見方
+
+[ルーティングテーブルの見方](https://www.notion.so/155621560b5c80f1a742d3c9e05ca568?pvs=21)
