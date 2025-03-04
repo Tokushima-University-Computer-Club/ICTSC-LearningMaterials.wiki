@@ -438,4 +438,4 @@ $ reset ip bgp <Neighbor IP> soft
 
 # ルーティングテーブルの見方
 
-[ルーティングテーブルの見方](https://www.notion.so/155621560b5c80f1a742d3c9e05ca568?pvs=21)
+[ルーティングテーブルの見方](https://github.com/hika138/tucc-ictsc/wiki/%E3%83%AB%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%E3%81%AE%E8%A6%8B%E6%96%B9)
