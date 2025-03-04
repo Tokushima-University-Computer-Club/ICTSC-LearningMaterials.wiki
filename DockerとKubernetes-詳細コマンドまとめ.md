@@ -60,7 +60,7 @@ K8sは子ページも見てね！！！
 
 K8sは子ページも見てね！！！
 
-[K8sコマンド詳細解説-状態確認編](https://github.com/hika138/ictsc/wiki/%23-K8s%E3%82%B3%E3%83%9E%E3%83%B3%E3%83%89%E8%A9%B3%E7%B4%B0%E8%A7%A3%E8%AA%AC%E2%80%90%E7%8A%B6%E6%85%8B%E7%A2%BA%E8%AA%8D%E7%B7%A8)
+[K8sコマンド詳細解説-状態確認編](https://github.com/hika138/tucc-ictsc/wiki/K8s%E3%82%B3%E3%83%9E%E3%83%B3%E3%83%89%E8%A9%B3%E7%B4%B0%E8%A7%A3%E8%AA%AC%E2%80%90%E7%8A%B6%E6%85%8B%E7%A2%BA%E8%AA%8D%E7%B7%A8)
 
 [K8sマニフェスト作成手順](https://github.com/hika138/ictsc/wiki/K8s%E3%83%9E%E3%83%8B%E3%83%95%E3%82%A7%E3%82%B9%E3%83%88%E4%BD%9C%E6%88%90%E6%89%8B%E9%A0%86)
 
