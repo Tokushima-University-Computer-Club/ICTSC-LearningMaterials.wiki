@@ -2,7 +2,7 @@ VRFとは
 https://www.infraexpert.com/study/mpls5.html
 
 大抵の際とはip vrfコマンドでVRFの定義をしているが、IPv6が非対応になるという欠点があるため、現在ではvrf definitionを使用するのが推奨されている
-[https://www.cisco.com/c/ja_jp/td/docs/switches/lan/catalyst9300/software/release/16-6/configuration_guide/ip_mcast_rtng/b_166_ip_mcast_rtng_9300_cg/b_166_ip_mcast_rtng_9300_cg_chapter_011.html](Cisco IOS XE Everest 16.6.x（Catalyst 9300 スイッチ）IP マルチキャスト ルーティング コンフィギュレーション ガイド)
+[Cisco IOS XE Everest 16.6.x（Catalyst 9300 スイッチ）IP マルチキャスト ルーティング コンフィギュレーション ガイド](https://www.cisco.com/c/ja_jp/td/docs/switches/lan/catalyst9300/software/release/16-6/configuration_guide/ip_mcast_rtng/b_166_ip_mcast_rtng_9300_cg/b_166_ip_mcast_rtng_9300_cg_chapter_011.html)
 の「IPv6 VRF の設定」参照
 
 VRF利用の流れ
