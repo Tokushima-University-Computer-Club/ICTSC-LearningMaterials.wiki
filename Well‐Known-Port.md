@@ -25,7 +25,7 @@
 | 220 | TCP/UDP | IMAP3 |
 | 443 | TCP/UDP | HTTPS |
 | 445 | TCP/UDP | SMB/CIFS |
-| 465 | TCP | SMTPS |
+| 465 | TCP | Submissions(旧SMTPS) |
 | 514 | UDP | syslog |
 | 520 | UDP | RIP |
 | 546 | TCP/UDP | DHCPv6（クライアント） |
