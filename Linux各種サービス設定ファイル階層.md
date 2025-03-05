@@ -155,16 +155,16 @@
 ## SSH
 
 ```plaintext
-.
-├── /etc/ssh
-│   ├── ssh_config  <- SSHサーバーの設定ファイル(どのポートを使うか,パスワードでログインを許可するかなど)
-│   └── sshd_config <- クライアントの設定ファイル(特定のサーバに接続するときはこの鍵を使用するなど）)
-└── /.ssh
-    ├── config　        <- 各ユーザーが自由に設定を変更できるクライアント用ファイル
-    ├── id_rsa.pub      <- サーバーに渡す鍵(公開鍵)
-    ├── id_rsa          <- 秘密鍵
-    ├── authorized_keys <- サーバーが受け入れる公開鍵を保存するファイル
-    └── known_hosts     <- 過去に接続したサーバーの情報を保存するファイル
+/etc/ssh
+├── sshd_config  <- SSHサーバーの設定ファイル(どのポートを使うか,パスワードでログインを許可するかなど)
+└── ssh_config <- クライアントの設定ファイル(特定のサーバに接続するときはこの鍵を使用するなど）
+
+~/.ssh
+├── config　        <- 各ユーザーが自由に設定を変更できるクライアント用ファイル
+├── id_rsa(ecdsa).pub      <- サーバーに渡す鍵(公開鍵)
+├── id_rsa(ecdsa)          <- 秘密鍵
+├── authorized_keys <- サーバーが受け入れる公開鍵を保存するファイル
+└── known_hosts     <- 過去に接続したサーバーの情報を保存するファイル
 			
 ```
 
@@ -197,7 +197,7 @@
 ```plaintext
 .
 ├── conf.d <- 設定ファイルフォルダ。数値の高いものが後に読み込まれ優先順位が高い
-│   ├── 10-auth.conf 
+│   ├── 10-auth.conf <- 認証方式の指定。.conf.extの読み込みはここでやる
 │   ├── 10-director.conf
 │   ├── 10-logging.conf
 │   ├── 10-mail.conf
@@ -236,8 +236,7 @@
 .
 ├── kea-ctrl-agent.conf
 ├── kea-dhcp-ddns.conf
-├── kea-dhcp4.conf
-├── kea-dhcp4.conf.orig
-├── kea-dhcp6.conf
+├── kea-dhcp4.conf <- DHCPv4サーバの設定
+├── kea-dhcp6.conf <- DHCPv6サーバの設定
 └── keactrl.conf
 ```
