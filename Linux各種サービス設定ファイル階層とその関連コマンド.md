@@ -41,7 +41,7 @@
 ```
 
 ## Apache
-
+`/etc/apache2
 ```plaintext
 .
 ├── apache2.conf <-メイン設定ファイル
