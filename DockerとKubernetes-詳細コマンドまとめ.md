@@ -22,7 +22,7 @@ K8sは子ページも見てね！！！
 
 - コンテナ起動 (対話型): `docker run -it <イメージ名>`
 - バックグラウンドで起動: `docker run -d -p <ホストポート>:<コンテナポート> --name <コンテナ名> <イメージ名>`
-    - 例: `docker run -d -p 8080:80 --name nginx nginx`
+    - 例: `docker run -d -p 8080:80 --name my-nginx nginx`
 - コンテナ停止: `docker stop <コンテナ名>`
 - コンテナ再起動: `docker restart <コンテナ名>`
 - コンテナ削除: `docker rm <コンテナ名>`
