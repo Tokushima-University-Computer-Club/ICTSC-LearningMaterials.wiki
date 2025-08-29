@@ -35,7 +35,7 @@ K8sは子ページも見てね！！！
 - ネットワーク一覧表示: `docker network ls`
 - カスタムネットワーク作成: `docker network create <ネットワーク名>`
     - 外部ネットワークに対する接続を無効: `--internal <ネットワーク名>`
-- コンテナを特定ネットワークで起動: `docker run --network <ネットワーク名> <イメージ名>`
+- コンテナを特定ネットワークで起動: `docker run --name <コンテナ名> --network <ネットワーク名> <イメージ名>`
 - ネットワーク削除: `docker network rm <ネットワーク名>`
 
 ---
