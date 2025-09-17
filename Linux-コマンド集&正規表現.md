@@ -59,6 +59,15 @@ cat file.txt
 ```bash
 grep "pattern" file.txt
 ```
+`-H`オプションでどのファイルに書いてあるか、`-n`オプションで何行目に書いてあるかが出力される。
+grep の検索パターンの部分では正規表現が使えます。(`-E`オプションで拡張正規表現も使える)
+grep のファイル指定の部分ではワイルドカードが使えます。(例：`./*.txt`拡張子txtのファイルすべてを検索する)
+```bash
+harum@harum-laptop:~$ grep -Hn "goo" ./*
+./abc.log:1:google.com
+./sample.txt:5:google
+./sample.txt:6:gooogle
+```
 
 - `nano`
 テキストファイルを編集します。
