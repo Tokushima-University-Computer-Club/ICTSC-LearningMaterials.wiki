@@ -96,6 +96,17 @@
     | Up | 有効で信号あり |
     | Err-disabled | エラー、またはループ等のネットワーク的な異常を検知しシステムにより自動的に無効化された。該当Interfaceのshutdown/no shutdownで復旧を試行可能 |
 
+3. **特定の設定を削除する方法**
+
+
+```cisco
+Router(config)# no [設定コマンド]
+```
+
+例
+```cisco
+Router(config)# no ip route 192.168.2.0 255.255.255.0 10.0.0.1
+```
 ---
 
 ### **OSPFの設定例**
