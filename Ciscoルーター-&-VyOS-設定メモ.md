@@ -98,16 +98,15 @@
 
 3. **特定の設定を削除する方法**
 
+    ```cisco
+    Router(config)# no [設定コマンド]
+    ```
 
-```cisco
-Router(config)# no [設定コマンド]
-```
-
-例
-```cisco
-Router(config)# no ip route 192.168.2.0 255.255.255.0 10.0.0.1
-```
----
+    例
+    ```cisco
+    Router(config)# no ip route 192.168.2.0 255.255.255.0 10.0.0.1
+    ```
+    ---
 
 ### **OSPFの設定例**
 
