@@ -12,14 +12,14 @@
 
 - **特権モードに移行**
     
-    ```bash
+    ```plaintext
     > enable
     # 
     ```
     
 - 現在の設定表示
     
-    ```jsx
+    ```plaintext
     # show running-config
     
     (省略して)
@@ -30,7 +30,7 @@
     - その他の階層だけ見る場合は後に” | sec (階層…)”と続ける
 - **グローバル設定モードに移行**
     
-    ```bash
+    ```plaintext
     # configure terminal
     
     (省略して)
@@ -41,13 +41,13 @@
 - グローバル設定モードから特権EXECモードのコマンドを実行する: do
     - 例
     
-    ```jsx
+    ```plaintext
     (config)# do show run
     ```
     
 - 設定モードを抜ける
     
-    ```jsx
+    ```plaintext
     (config)# exit ! 1階層だけ出る
     (config-router)# end ! 下の階層からも一気に抜ける
     (config)# [Ctrl+Z] ! 下の階層からも一気に抜ける
@@ -55,7 +55,7 @@
     
 - **保存**
     
-    ```bash
+    ```plaintext
     # write
     ```
     
@@ -66,7 +66,7 @@
 
 1. **インターフェイスを有効化し、IPアドレスを設定**
     
-    ```bash
+    ```plaintext
     (config)# interface [インターフェイス名]
     (config-if)# ip address [IPアドレス] [サブネットマスク]
     (config-if)# no shutdown
@@ -74,7 +74,7 @@
     
     **例**:
     
-    ```bash
+    ```plaintext
     interface g1(gigabitethernet1)
     ip address 172.16.0.2 255.255.255.0
     no shutdown
@@ -83,7 +83,7 @@
     
 2. **インターフェイスの状態を確認**
     
-    ```bash
+    ```plaintext
     # show ip interface brief
     ```
     
@@ -98,12 +98,12 @@
 
 3. **特定の設定を削除する方法**
 
-    ```cisco
+    ```plaintext
     Router(config)# no [設定コマンド]
     ```
 
     例
-    ```cisco
+    ```plaintext
     Router(config)# no ip route 192.168.2.0 255.255.255.0 10.0.0.1
     ```
     ---
@@ -112,20 +112,20 @@
 
 1. **OSPFプロセスを開始**
     
-    ```bash
+    ```plaintext
     (config)# router ospf 1
     (config-router)#
     ```
     
 2. **ルーターIDを設定**
     
-    ```bash
+    ```plaintext
     (config-router)# router-id 192.168.1.1
     ```
     
 3. **ネットワークをOSPFに追加**:
     
-    ```bash
+    ```plaintext
     (config-router)# network 192.168.1.0 0.0.0.255 area 0
     (config-router)# network 192.168.2.0 0.0.0.255 area 1
     ```
@@ -135,7 +135,7 @@
     
     または有効化したいネットワークのインターフェースで
     
-    ```jsx
+    ```plaintext
     (config-if)# ip ospf 1 area 0
     ```
     
@@ -146,28 +146,28 @@
 
 1. **BGPプロセスを開始**
     
-    ```bash
+    ```plaintext
     (config)# router bgp 65000
     
     ```
     
 2. **ルーターIDを設定**
     
-    ```bash
+    ```plaintext
     (config-router)# bgp router-id 192.168.1.1
     
     ```
     
 3. **隣接ルーターを設定**
     
-    ```bash
+    ```plaintext
     (config-router)# neighbor 192.168.2.2 remote-as 65001
     
     ```
     
 4. **ネットワークを広告**
     
-    ```bash
+    ```plaintext
     (config-router)# address-family ipv4 (unicast)
     (config-router-af)# network 192.168.1.0 mask 255.255.255.0
     (config-router-af)# network 192.168.3.0 mask 255.255.255.0
@@ -176,7 +176,7 @@
     
 5. **リディストリビュート設定**
     
-    ```bash
+    ```plaintext
     (config-router)# address-family ipv4 (unicast)
     (config-router-af)# redistribute connected
     
@@ -184,7 +184,7 @@
     
 6. **BGPの状態を確認**
     
-    ```bash
+    ```plaintext
     # show ip bgp (広告ルート、受信ルートの確認)
     # show ip bgp summary (Neighbor状態と受信ルート数の確認)
     
@@ -205,7 +205,7 @@ $: 通常のモード。ルータ向けコマンドとLinuxコマンドの両方
 
 - **設定内容を確認**
     
-    ```bash
+    ```plaintext
     vyos@vyos:~$ show configuration (階層...)
     (省略して)
     vyos@vyos:~$ sh conf
@@ -217,7 +217,7 @@ $: 通常のモード。ルータ向けコマンドとLinuxコマンドの両方
     
 - **設定モードに移行**
     
-    ```bash
+    ```plaintext
     vyos@vyos:~$ configure
     [edit]
     vyos@vyos#
@@ -228,7 +228,7 @@ $: 通常のモード。ルータ向けコマンドとLinuxコマンドの両方
 - 設定階層の移動
     - interface ethernet eth0の階層に移動したいとき
     
-    ```jsx
+    ```plaintext
     [edit]
     vyos@vyos# edit interface ethernet eth0
     [edit interface ethernet eth0]
@@ -237,26 +237,26 @@ $: 通常のモード。ルータ向けコマンドとLinuxコマンドの両方
     
 - 設定モードから通常モードのコマンド実行: run
     
-    ```jsx
+    ```plaintext
     [edit]
     vyos@vyos# run sh int
     ```
     
 - **設定内容をシステムに適用**
     
-    ```bash
+    ```plaintext
     vyos@vyos# commit
     ```
     
 - 設定内容の保存
     
-    ```jsx
+    ```plaintext
     vyos@vyos# save
     ```
     
 - **コマンドのヘルプを表示**
     
-    ```bash
+    ```plaintext
     ?
     ```
     
@@ -267,14 +267,14 @@ $: 通常のモード。ルータ向けコマンドとLinuxコマンドの両方
 
 1. **IPアドレスを設定**
     
-    ```bash
+    ```plaintext
     [edit]
     set interfaces ethernet [インターフェイス名] address [IPアドレス/プレフィックス長]
     ```
     
     例:
     
-    ```bash
+    ```plaintext
     [edit]
     set interfaces ethernet eth0 address 172.16.0.2/24
     
@@ -282,7 +282,7 @@ $: 通常のモード。ルータ向けコマンドとLinuxコマンドの両方
     
 2. **設定を削除**
     
-    ```bash
+    ```plaintext
     [edit]
     delete interfaces ethernet [インターフェイス名] address [IPアドレス/プレフィックス長]
     ```
@@ -294,7 +294,7 @@ $: 通常のモード。ルータ向けコマンドとLinuxコマンドの両方
 
 1. **ルーターIDを設定**
     
-    ```bash
+    ```plaintext
     [edit]
     set protocols ospf parameter router-id 192.168.1.1
     
@@ -302,7 +302,7 @@ $: 通常のモード。ルータ向けコマンドとLinuxコマンドの両方
     
 2. **ネットワークをOSPFに追加**
     
-    ```bash
+    ```plaintext
     [edit]
     set protocols ospf area 0 network 192.168.1.0/24
     set protocols ospf area 1 network 192.168.2.0/24
@@ -311,7 +311,7 @@ $: 通常のモード。ルータ向けコマンドとLinuxコマンドの両方
     
 3. **Passiveインターフェイスを設定**
     
-    ```bash
+    ```plaintext
     [edit]
     set protocols ospf interface eth0 passive
     
@@ -319,14 +319,14 @@ $: 通常のモード。ルータ向けコマンドとLinuxコマンドの両方
     
 4. **OSPFを再起動**
     
-    ```bash
+    ```plaintext
     $ restart ospf
     
     ```
     
 5. **OSPF情報を確認**
     
-    ```bash
+    ```plaintext
     $ show ip ospf
     $ show ip ospf neighbor
     ```
@@ -360,7 +360,7 @@ $: 通常のモード。ルータ向けコマンドとLinuxコマンドの両方
 
 1. **BGPプロセスを開始**
     
-    ```bash
+    ```plaintext
     [edit]
     set protocols bgp 65000
     
@@ -368,7 +368,7 @@ $: 通常のモード。ルータ向けコマンドとLinuxコマンドの両方
     
 2. **隣接ルーターを設定**
     
-    ```bash
+    ```plaintext
     [edit]
     set protocols bgp neighbor 192.168.2.2 remote-as 65001
     
@@ -376,14 +376,14 @@ $: 通常のモード。ルータ向けコマンドとLinuxコマンドの両方
     
 3. **広告するアドレスファミリを設定**
     
-    ```jsx
+    ```plaintext
     [edit]
     set protocols bgp neighbor 192.168.2.2 address-family ipv4-unicast
     ```
     
 4. **ネットワークを広告**
     
-    ```bash
+    ```plaintext
     [edit]
     set protocols bgp address-family ipv4-unicast network 192.168.1.0/24
     set protocols bgp address-family ipv4-unicast network 192.168.3.0/24
@@ -393,14 +393,14 @@ $: 通常のモード。ルータ向けコマンドとLinuxコマンドの両方
 5. **再配布設定**
     - connectedのルートをBGPで流す
     
-    ```bash
+    ```plaintext
     [edit]
     set protocols bgp address-family ipv4-unicast redistribute connected
     ```
     
 6. **BGPの状態を確認**
     
-    ```bash
+    ```plaintext
     $ show ip bgp # 広告・受信ルートの確認
     $ show bgp summary # Neighbor状態と受信経路数の確認
     ```
@@ -423,13 +423,13 @@ $: 通常のモード。ルータ向けコマンドとLinuxコマンドの両方
 - 配布経路の増加と減少にかかわらない設定変更(route-mapなど)をしたときはSoft Resetが必要
 - Ciscoの場合
 
-```jsx
+```plaintext
 # clear ip bgp <Neighbor IP> soft
 ```
 
 - VyOSの場合
 
-```jsx
+```plaintext
 $ reset ip bgp <Neighbor IP> soft
 ```
 
