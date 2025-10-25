@@ -60,13 +60,16 @@
           & - replicated local route overrides by connected
 
    Gateway of last resort is not set
-
+   
+   O     192.168.10.0/24 [110/2] via 192.168.20.1, 00:24:02, GigabitEthernet1
          192.168.20.0/24 is variably subnetted, 2 subnets, 2 masks
    C        192.168.20.0/24 is directly connected, GigabitEthernet1
    L        192.168.20.2/32 is directly connected, GigabitEthernet1
+   O     192.168.30.0/24 [110/2] via 192.168.20.1, 00:24:02, GigabitEthernet1
          192.168.40.0/24 is variably subnetted, 2 subnets, 2 masks
    C        192.168.40.0/24 is directly connected, GigabitEthernet2
    L        192.168.40.1/32 is directly connected, GigabitEthernet2
+   O     192.168.50.0/24 [110/3] via 192.168.20.1, 00:21:41, GigabitEthernet1
    ```
 
 ---
@@ -164,6 +167,9 @@
     ```plaintext
     (config-router)# router-id 192.168.1.1
     ```
+       - ルーターIDは振らない場合は、有効なループバックインターフェースの中で、最も大きいIPアドレスが振られる。
+       - ループバックインターフェースがなければ、有効な物理インターフェースの中で、最も大きいIPアドレス。
+       - 後からより大きいIPアドレスを持つインターフェースを追加しても、ルーターIDは自動では変わりません。
     
 3. **ネットワークをOSPFに追加**:
     
