@@ -28,6 +28,49 @@
     
     - interface階層だけ見る場合はこの後にinterface <interface>と続ける
     - その他の階層だけ見る場合は後に” | sec (階層…)”と続ける
+
+- ARPテーブルを確認する
+    
+    ```cisco
+    Router>show ip arp
+
+    Protocol  Address          Age (min)  Hardware Addr   Type   Interface
+    Internet  192.168.20.1            7   5000.0001.0000  ARPA   GigabitEthernet1
+    Internet  192.168.20.2            -   5000.0002.0000  ARPA   GigabitEthernet1
+    Internet  192.168.40.1            -   5000.0002.0001  ARPA   GigabitEthernet2
+    Internet  192.168.40.17           8   0050.7966.6805  ARPA   GigabitEthernet2
+    ```
+
+- ルーティングテーブルを確認する
+
+   ```cisco
+   Router>show ip route
+   
+   Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+          D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+          N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+          E1 - OSPF external type 1, E2 - OSPF external type 2, m - OMP
+          n - NAT, Ni - NAT inside, No - NAT outside, Nd - NAT DIA
+          i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2
+          ia - IS-IS inter area, * - candidate default, U - per-user static route
+          H - NHRP, G - NHRP registered, g - NHRP registration summary
+          o - ODR, P - periodic downloaded static route, l - LISP
+          a - application route
+          + - replicated route, % - next hop override, p - overrides from PfR
+          & - replicated local route overrides by connected
+
+   Gateway of last resort is not set
+
+         192.168.20.0/24 is variably subnetted, 2 subnets, 2 masks
+   C        192.168.20.0/24 is directly connected, GigabitEthernet1
+   L        192.168.20.2/32 is directly connected, GigabitEthernet1
+         192.168.40.0/24 is variably subnetted, 2 subnets, 2 masks
+   C        192.168.40.0/24 is directly connected, GigabitEthernet2
+   L        192.168.40.1/32 is directly connected, GigabitEthernet2
+   ```
+
+---
+
 - **グローバル設定モードに移行**
     
     ```plaintext
@@ -59,7 +102,6 @@
     # write
     ```
     
-
 ---
 
 ### **インターフェイス設定**
@@ -449,3 +491,6 @@ $ reset ip bgp <Neighbor IP> soft
 # ルーティングテーブルの見方
 
 [ルーティングテーブルの見方](https://github.com/hika138/tucc-ictsc/wiki/%E3%83%AB%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%E3%81%AE%E8%A6%8B%E6%96%B9)
+***
+
+***
