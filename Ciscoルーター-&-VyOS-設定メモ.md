@@ -316,7 +316,29 @@ $: 通常のモード。ルータ向けコマンドとLinuxコマンドの両方
     ```plaintext
     ?
     ```
+
+- **ルーティングテーブルを確認する**
     
+    ```plaintext
+    vyos@vyos:~$ show ip route
+    Codes: K - kernel route, C - connected, S - static, R - RIP,
+           O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,
+           T - Table, v - VNC, V - VNC-Direct, A - Babel, F - PBR,
+           f - OpenFabric,
+           > - selected route, * - FIB route, q - queued, r - rejected, b - backup
+           t - trapped, o - offload failure
+
+    O>* 192.168.10.0/24 [110/2] via 192.168.20.1, eth0, weight 1, 00:01:36
+    O   192.168.20.0/24 [110/1] is directly connected, eth0, weight 1, 00:02:26
+    C>* 192.168.20.0/24 is directly connected, eth0, 00:14:03
+    O>* 192.168.30.0/24 [110/2] via 192.168.20.1, eth0, weight 1, 00:01:36
+    O   192.168.40.0/24 [110/1] is directly connected, eth1, weight 1, 00:02:26
+    C>* 192.168.40.0/24 is directly connected, eth1, 00:13:06
+    O>* 192.168.50.0/24 [110/3] via 192.168.20.1, eth0, weight 1, 00:00:58
+    ```
+
+    - 上記のルーティングテーブルの場合、`*`があるルートが現在採用されている。
+    - Cは直接接続、OはOSPFによって知った経路。
 
 ---
 
