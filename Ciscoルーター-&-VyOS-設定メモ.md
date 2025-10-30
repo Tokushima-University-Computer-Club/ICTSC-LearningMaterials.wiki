@@ -282,7 +282,16 @@ $: 通常のモード。ルータ向けコマンドとLinuxコマンドの両方
     [edit interface ethernet eth0]
     vyos@vyos#
     ```
+
+    - interface ethernet eth0の階層から出たいとき:`exit`
     
+    ```plaintext
+    [edit interface ethernet eth0]
+    vyos@vyos# exit
+    [edit]
+    vyos@vyos# 
+    
+    ```
 - 設定モードから通常モードのコマンド実行: run
     
     ```plaintext
