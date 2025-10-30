@@ -432,7 +432,14 @@ $: 通常のモード。ルータ向けコマンドとLinuxコマンドの両方
     | Full | 経路情報の同期完了 |
     - ExStartで止まっている場合は双方のMTUの一致を確認。一致しない状態でも強制する場合はinterface設定でmtu-ignore
     
+- 再配布(redistribute)を行う
 
+    ```plaintext
+    [edit]
+    vyos@vyos# set protocols ospf redistribute connected
+    ```
+
+    - これをエリアの境界線になっているルーターで行うことで、再配布される
 ---
 
 ### **BGPの設定例**
