@@ -448,7 +448,7 @@ $: 通常のモード。ルータ向けコマンドとLinuxコマンドの両方
     
     ```plaintext
     [edit]
-    set protocols bgp 65000
+    set protocols bgp system-as 65000
     
     ```
     
