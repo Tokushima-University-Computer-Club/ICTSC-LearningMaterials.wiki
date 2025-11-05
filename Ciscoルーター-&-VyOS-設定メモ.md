@@ -445,7 +445,7 @@ $: 通常のモード。ルータ向けコマンドとLinuxコマンドの両方
 ### **BGPの設定例**
 
 1. **BGPプロセスを開始**
-    
+    - プライベート AS は 64512 ～ 65535,4200000000 ～ 4294967294[AS番号の割り当てに関する参考情報](https://www.nic.ad.jp/doc/jpnic-01244.html)
     ```plaintext
     [edit]
     set protocols bgp system-as 65000
